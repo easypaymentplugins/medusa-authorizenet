@@ -1,6 +1,6 @@
 {
   "name": "@easypayment/medusa-authorizenet",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Authorize.net for Medusa v2: cards, eCheck (ACH), Google Pay and Apple Pay, with a drop-in React checkout.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
