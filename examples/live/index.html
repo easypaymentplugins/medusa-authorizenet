@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EasyPayment Live Sandbox</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      body { margin: 0; background: #f4f5f7; color: #0f172a; font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+      @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+      .panel { background: #fff; border: 1px solid #e3e6eb; border-radius: 14px; padding: 22px; min-width: 0; }
+      h1 { font-size: 18px; margin: 0 0 14px; } h2 { font-size: 14px; margin: 0 0 10px; }
+      .opts { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; font-size: 13px; color: #5b6474; }
+      .opts input[type=number] { width: 80px; margin-left: 6px; padding: 4px 6px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .actions button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #d8dce3; background: #fff; cursor: pointer; }
+      .actions button:disabled { opacity: .5; cursor: default; }
+      pre { margin: 0; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+      .data { background: #f6f7f9; border-radius: 8px; padding: 10px; max-height: 260px; overflow: auto; margin-bottom: 18px; }
+      .log { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+      .log li { border-left: 3px solid #0f8a5f; padding: 6px 10px; background: #f6f7f9; border-radius: 6px; }
+      .log li[data-ok="false"] { border-color: #d92d20; }
+      .err { color: #d92d20; padding: 24px; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="/live.js"></script>
+  </body>
+</html>

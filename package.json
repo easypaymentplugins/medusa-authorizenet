@@ -1,0 +1,92 @@
+{
+  "name": "@easypayment/medusa-authorizenet",
+  "version": "1.0.0",
+  "description": "Authorize.net for Medusa v2: cards, eCheck (ACH), Google Pay and Apple Pay, with a drop-in React checkout.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.mjs",
+      "require": "./dist/react/index.js"
+    },
+    "./react/styles.css": "./dist/react/styles.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "!dist/__tests__",
+    "!dist/**/*.map",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run build:server && npm run build:react",
+    "build:server": "tsc -p tsconfig.json",
+    "build:react": "tsc -p tsconfig.react.json && node scripts/build-react.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "test": "npm run build:server && node --test dist/__tests__/",
+    "demo": "npm run build:react && node scripts/build-demo.mjs",
+    "prepublishOnly": "npm run clean && npm run build && npm test",
+    "sandbox": "npm run build:server && node --env-file=.env scripts/live-sandbox.mjs",
+    "test:live": "npm run build:server && node --env-file=.env scripts/live-flows.mjs"
+  },
+  "keywords": [
+    "medusa",
+    "medusa-v2",
+    "medusa-plugin",
+    "medusa-plugin-integration",
+    "medusa-plugin-payment",
+    "authorize.net",
+    "authorizenet",
+    "ach",
+    "echeck",
+    "google-pay",
+    "apple-pay",
+    "payment",
+    "checkout",
+    "easypayment"
+  ],
+  "author": "EasyPayment",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/easypaymentplugins/medusa-authorizenet.git"
+  },
+  "homepage": "https://github.com/easypaymentplugins/medusa-authorizenet#readme",
+  "bugs": {
+    "url": "https://github.com/easypaymentplugins/medusa-authorizenet/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@medusajs/framework": "^2.5.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@medusajs/framework": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@medusajs/framework": "^2.23.1",
+    "@types/node": "^20.17.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "esbuild": "^0.25.5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.6.3"
+  }
+}

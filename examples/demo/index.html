@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EasyPayment Checkout Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #5b6474;
+        --line: #e3e6eb;
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        --bg: #0a0b0e;
+        --panel: #111318;
+        --text: #edf0f5;
+        --muted: #9ba3b2;
+        --line: #23272f;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        padding: 14px clamp(16px, 4vw, 40px); border-bottom: 1px solid var(--line); background: var(--panel);
+      }
+      .brand { font-weight: 650; letter-spacing: -0.01em; display: flex; gap: 8px; align-items: center; }
+      .logo { color: #4f46e5; }
+      .controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .swatches { display: flex; gap: 6px; }
+      .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+      .swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--text); }
+      .toggle { font-size: 13.5px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+      .ghost { font: inherit; font-size: 13.5px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+      .layout {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: clamp(24px, 5vw, 72px);
+        max-width: 1080px; margin: 0 auto; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 40px);
+      }
+      @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+      .eyebrow { margin: 0; color: var(--muted); font-size: 14px; font-weight: 550; }
+      .total { margin: 4px 0 28px; font-size: 36px; font-weight: 680; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+      .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+      .lines li { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; font-weight: 550; }
+      .lines small { display: block; color: var(--muted); font-weight: 450; font-size: 13px; }
+      .thumb { width: 52px; height: 52px; border-radius: 10px; border: 1px solid var(--line); }
+      .t1 { background: linear-gradient(135deg, #6b7a4a, #3f4a2b); }
+      .t2 { background: linear-gradient(135deg, #e7dcc6, #c9b791); }
+      .totals { margin: 28px 0 0; border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 10px; }
+      .totals div { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+      .totals dt, .totals dd { margin: 0; }
+      .totals .grand { color: var(--text); font-weight: 650; font-size: 15px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+      .pay { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 32px); box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12); }
+      .pay h1 { margin: 0 0 20px; font-size: 19px; letter-spacing: -0.015em; }
+      .pay .ep-root[data-theme="dark"] { --ep-bg: #15181e; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="./demo.js"></script>
+  </body>
+</html>
