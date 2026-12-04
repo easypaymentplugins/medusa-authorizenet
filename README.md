@@ -34,14 +34,14 @@ Bank payments from US checking and savings accounts, with routing-number validat
 </td>
 <td width="25%" valign="top">
 
-**🟢 Google Pay**
+<img src="./.github/google-pay.svg" alt="" height="18" align="absmiddle" /> **Google Pay**
 
 The official Google Pay button, shown only on devices that can use it.
 
 </td>
 <td width="25%" valign="top">
 
-**🍎 Apple Pay**
+<img src="./.github/apple-pay.svg" alt="" height="18" align="absmiddle" /> **Apple Pay**
 
 Native Apple Pay sheet in Safari, with a ready-made merchant validation route.
 
@@ -369,7 +369,7 @@ ACH payments take **3–5 business days to settle**, and banks can return them a
 </details>
 
 <details>
-<summary><b>🟢 Google Pay</b></summary>
+<summary><img src="./.github/google-pay.svg" alt="" height="16" align="absmiddle" /> <b>Google Pay</b></summary>
 
 1. In the Merchant Interface, open **Account → Digital Payment Solutions → Google Pay** and enable it.
 2. Copy your **Payment Gateway ID**, shown under **Account → Settings → Merchant Profile**.
@@ -389,7 +389,7 @@ ACH payments take **3–5 business days to settle**, and banks can return them a
 </details>
 
 <details>
-<summary><b>🍎 Apple Pay</b></summary>
+<summary><img src="./.github/apple-pay.svg" alt="" height="16" align="absmiddle" /> <b>Apple Pay</b></summary>
 
 Apple Pay on the web needs four things:
 
