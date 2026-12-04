@@ -180,7 +180,7 @@ test("deletePayment voids only open authorizations", async () => {
   assert.equal(calls[0].body.transactionRequest.transactionType, "voidTransaction")
 })
 
-test("webhook: verifies signature and resolves session via user field", async () => {
+test("webhook: verifies signature and resolves session from order description", async () => {
   const { fetch } = fakeFetch(() => ({
     messages: { resultCode: "Ok", message: [] },
     transaction: {
