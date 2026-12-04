@@ -11,6 +11,12 @@ export const ENDPOINTS: Record<AuthorizeNetEnvironment, string> = {
   production: "https://api.authorize.net/xml/v1/request.api",
 }
 
+/** EasyPayment's registered Authorize.net partner Solution IDs, sent with every transaction. */
+export const SOLUTION_IDS: Record<AuthorizeNetEnvironment, string> = {
+  sandbox: "AAA100302",
+  production: "AAA201062",
+}
+
 export type FetchLike = (
   url: string,
   init: { method: string; headers: Record<string, string>; body: string }
@@ -77,11 +83,18 @@ const compact = <T extends Record<string, unknown>>(obj: T): T => {
  */
 export class AuthorizeNetClient {
   private readonly endpoint: string
+  private readonly solutionId: string
   private readonly fetchImpl: FetchLike
 
   constructor(private readonly config: ClientConfig) {
     this.endpoint = ENDPOINTS[config.environment]
+    this.solutionId = config.solutionId || SOLUTION_IDS[config.environment]
     this.fetchImpl = config.fetch ?? (globalThis.fetch as unknown as FetchLike)
+  }
+
+  /** XSD order inside transactionRequest: ... payment, profile, solution, ..., refTransId */
+  private get solution() {
+    return { id: this.solutionId }
   }
 
   private get auth() {
@@ -163,7 +176,7 @@ export class AuthorizeNetClient {
       amount: formatAmount(p.amount),
       currencyCode: p.currencyCode?.toUpperCase(),
       payment: { opaqueData: p.opaqueData },
-      solution: this.config.solutionId ? { id: this.config.solutionId } : undefined,
+      solution: this.solution,
       // The session id rides in order.description: it is the only free-text field
       // that getTransactionDetails returns, which webhooks need to find the session.
       order:
@@ -185,6 +198,7 @@ export class AuthorizeNetClient {
     return this.createTransaction({
       transactionType: "priorAuthCaptureTransaction",
       amount: amount !== undefined ? formatAmount(amount) : undefined,
+      solution: this.solution,
       refTransId: transId,
     })
   }
@@ -192,6 +206,7 @@ export class AuthorizeNetClient {
   void(transId: string): Promise<AnetResponse> {
     return this.createTransaction({
       transactionType: "voidTransaction",
+      solution: this.solution,
       refTransId: transId,
     })
   }
@@ -201,6 +216,7 @@ export class AuthorizeNetClient {
       transactionType: "refundTransaction",
       amount: formatAmount(amount),
       payment: { creditCard: { cardNumber: last4, expirationDate: "XXXX" } },
+      solution: this.solution,
       refTransId: transId,
     })
   }

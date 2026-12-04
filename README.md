@@ -194,7 +194,7 @@ NEXT_PUBLIC_AUTHORIZENET_CLIENT_KEY=
 | `signature_key`    | `string`                | none        | Required for webhooks. Unsigned notifications are ignored |
 | `currencies`       | `string[]`              | `["usd"]`   | Currencies accepted for cards and wallets |
 | `payment_methods`  | `object`                | card only   | See below |
-| `solution_id`      | `string`                | none        | Authorize.net partner Solution ID, if you have one |
+| `solution_id`      | `string`                | EasyPayment's ID | Authorize.net partner Solution ID. Set automatically per environment; override only if Authorize.net issued you your own |
 
 #### `payment_methods`
 

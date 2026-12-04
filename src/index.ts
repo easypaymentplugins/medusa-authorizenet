@@ -2,7 +2,7 @@ import { ModuleProvider, Modules } from "@medusajs/framework/utils"
 import { AuthorizeNetProviderService } from "./service"
 
 export { AuthorizeNetProviderService } from "./service"
-export { AuthorizeNetClient, AuthorizeNetError } from "./client"
+export { AuthorizeNetClient, AuthorizeNetError, SOLUTION_IDS } from "./client"
 export { verifyWebhookSignature } from "./webhook"
 export {
   createApplePayValidationRoute,

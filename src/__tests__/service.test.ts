@@ -81,7 +81,8 @@ test("authorizePayment sends authOnly in schema order and strips nonce", async (
   assert.deepEqual(Object.keys(calls[0].body), ["merchantAuthentication", "transactionRequest"])
   assert.equal(tr.transactionType, "authOnlyTransaction")
   assert.equal(tr.amount, "25.00")
-  assert.deepEqual(Object.keys(tr), ["transactionType", "amount", "payment", "order", "customer", "billTo"])
+  assert.deepEqual(Object.keys(tr), ["transactionType", "amount", "payment", "solution", "order", "customer", "billTo"])
+  assert.deepEqual(tr.solution, { id: "AAA100302" }, "sandbox Solution ID")
   assert.equal(tr.order.invoiceNumber.length, 20)
   assert.equal(tr.billTo.country, "US")
   assert.equal(tr.order.description, "EasyPayment session payses_01ABCDEFGHIJKLMNOPQRSTUV")
@@ -120,7 +121,13 @@ test("capturePayment uses priorAuthCapture with refTransId", async () => {
   const out = await make(fetch).capturePayment({ data: { transaction_id: "6001", amount: 12.3, status: "authorized" } })
   assert.equal(out.data!.status, "captured")
   const tr = calls[0].body.transactionRequest
-  assert.deepEqual(tr, { transactionType: "priorAuthCaptureTransaction", amount: "12.30", refTransId: "6001" })
+  assert.deepEqual(tr, {
+    transactionType: "priorAuthCaptureTransaction",
+    amount: "12.30",
+    solution: { id: "AAA100302" },
+    refTransId: "6001",
+  })
+  assert.deepEqual(Object.keys(tr), ["transactionType", "amount", "solution", "refTransId"], "XSD order")
 })
 
 test("refund of settled tx sends last4 + XXXX", async () => {
@@ -300,4 +307,25 @@ test("Apple Pay validation URL must be an apple.com https host", async () => {
   assert.equal(isAppleValidationUrl("https://evil.com/apple.com"), false)
   assert.equal(isAppleValidationUrl("https://apple.com.evil.com/"), false)
   assert.equal(isAppleValidationUrl("http://apple-pay-gateway.apple.com/"), false)
+})
+
+test("Solution ID: production default, sent on charge/capture/void/refund, overridable", async () => {
+  const handler = (root: string) =>
+    root === "getTransactionDetailsRequest"
+      ? settledDetails({ transactionStatus: "settledSuccessfully", payment: { creditCard: { cardNumber: "XXXX1111", expirationDate: "XXXX" } } })
+      : ok({ responseCode: "1", transId: "1" })
+
+  const prod = fakeFetch(handler)
+  const svc = make(prod.fetch, { environment: "production" })
+  await svc.authorizePayment({ data: { amount: 5, opaque_data: OPAQUE } })
+  await svc.capturePayment({ data: { transaction_id: "1", amount: 5, status: "authorized" } })
+  await svc.cancelPayment({ data: { transaction_id: "1", status: "authorized" } })
+  await svc.refundPayment({ amount: 5, data: { transaction_id: "6001", status: "captured" } })
+  const txs = prod.calls.filter((c) => c.root === "createTransactionRequest").map((c) => c.body.transactionRequest)
+  assert.deepEqual(txs.map((t) => t.transactionType), ["authOnlyTransaction", "priorAuthCaptureTransaction", "voidTransaction", "refundTransaction"])
+  for (const t of txs) assert.deepEqual(t.solution, { id: "AAA201062" }, t.transactionType)
+
+  const custom = fakeFetch(handler)
+  await make(custom.fetch, { solution_id: "ZZZ999" }).authorizePayment({ data: { amount: 5, opaque_data: OPAQUE } })
+  assert.deepEqual(custom.calls[0].body.transactionRequest.solution, { id: "ZZZ999" })
 })

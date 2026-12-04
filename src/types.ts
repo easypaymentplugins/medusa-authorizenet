@@ -17,7 +17,7 @@ export interface AuthorizeNetOptions {
    * Default ["usd"].
    */
   currencies?: string[]
-  /** Optional Authorize.net solution ID (for registered partner solutions). */
+  /** Override the Authorize.net partner Solution ID. Defaults to EasyPayment's ID for the environment. */
   solution_id?: string
   /**
    * Payment methods this provider accepts. Card is on by default; the rest are opt-in.
